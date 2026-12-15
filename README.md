@@ -53,6 +53,54 @@ Trải nghiệm đồ họa tương tác 3D trên nền WebGL 2 với **100.000 
 - **Âm nhạc:** [src/tracks.ts](src/tracks.ts) quét tự động `src/asset/sound/*.mp3` và ảnh bìa tương ứng; [src/CarolMusic.tsx](src/CarolMusic.tsx) & [src/MusicModal.tsx](src/MusicModal.tsx) điều khiển phát, tua, chuyển bài.
 
 ---
+
+## Hướng dẫn chạy chương trình
+
+### Yêu cầu môi trường
+- **Node.js** (khuyến nghị `>= 22.6` để chạy `npm test` với `--experimental-strip-types`) và **npm**.
+- Trình duyệt hiện đại có hỗ trợ **WebGL 2** (Chrome, Edge, Firefox, Safari…).
+- *(Tùy chọn)* Webcam để sử dụng tính năng điều khiển bằng cử chỉ tay.
+
+### Các bước cài đặt & chạy cục bộ
+
+1. **Clone repository và di chuyển vào thư mục dự án:**
+   ```sh
+   git clone https://github.com/DrGifter/Gift_InteractXmas.git
+   cd Gift_InteractXmas
+   ```
+   >Nếu đã có Folder Code rồi thì chỉ cần thực hiện từ bước 2
+
+2. **Cài đặt thư viện phụ thuộc:**
+   ```sh
+   npm install
+   ```
+
+3. **Khởi chạy máy chủ phát triển (Dev Server):**
+   ```sh
+   npm run dev
+   ```
+   > Vite sẽ tự động copy bộ WASM của MediaPipe sang `public/vision/wasm` (nếu chưa có) và mở ứng dụng tại địa chỉ: **[http://127.0.0.1:8138/](http://127.0.0.1:8138/)**.
+
+### Các lệnh khác
+
+- **Chạy kiểm thử (Unit Tests):**
+  ```sh
+  npm test
+  ```
+- **Kiểm tra TypeScript & Build bản Production:**
+  ```sh
+  npm run build
+  ```
+  Kết quả build được xuất ra thư mục `dist/`.
+- **Xem trước bản Production sau khi build:**
+  ```sh
+  npm run preview
+  ```
+
+### Thêm bài hát mới
+Đặt cặp file **cùng tên** gồm `.mp3` và ảnh bìa (`.jpg`, `.png` hoặc `.webp`) vào thư mục `src/asset/sound/`, danh sách phát sẽ tự động nhận diện.
+
+---
 >Nếu cảm thấy thích thú, bạn có thể ủng hộ mình thông qua tài khoản này, để mình có thêm động lực tạo ra nhiều thứ hay hơn
 
 <div align="center">
