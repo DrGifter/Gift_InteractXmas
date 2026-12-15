@@ -69,7 +69,8 @@ export default function GuideModal({ open, onClose }: GuideModalProps) {
 
         <div className="guide-grid">
           <section className="guide-card">
-            <h2>Webcam · Phím <kbd>C</kbd></h2>
+            <h2 className="guide-desktop-only">Webcam · Phím <kbd>C</kbd></h2>
+            <h2 className="guide-mobile-only">Webcam · Nút <i className="fa-solid fa-video" aria-hidden="true" /></h2>
             <ul>
               <li><span>☝️ Trỏ tay</span><span>Dẫn tuyết</span></li>
               <li><span>✋ Xòe tay</span><span>Vòng xoáy</span></li>
@@ -78,12 +79,21 @@ export default function GuideModal({ open, onClose }: GuideModalProps) {
             </ul>
           </section>
 
-          <section className="guide-card">
+          <section className="guide-card guide-desktop-only">
             <h2>Chuột / Cảm ứng</h2>
             <ul>
               <li><span>Kéo</span><span>Vẽ dải tuyết</span></li>
               <li><span>Nhấn giữ</span><span>Ông già Noel</span></li>
               <li><span>Chạm thả</span><span>Vòng xoáy</span></li>
+            </ul>
+          </section>
+
+          <section className="guide-card guide-mobile-only">
+            <h2>Chạm màn hình</h2>
+            <ul>
+              <li><span>Chạm</span><span>Đổi hình lần lượt</span></li>
+              <li><span>Di chuyển tay</span><span>Dải tuyết theo tay</span></li>
+              <li><span>Nút góc phải</span><span>Nhạc &amp; Webcam</span></li>
             </ul>
           </section>
         </div>
