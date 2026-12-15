@@ -9,6 +9,8 @@ import { FIST_GREETING, handSelection, preview, type FieldInput } from './input'
 import type { HandPose } from './hand';
 import './style.css';
 
+const TAP_FIGURES = [1, 2, 3, 4, 5, FIST_GREETING] as const;
+
 type FieldHandle = {
   toggleWebcam: () => void;
 };
@@ -18,6 +20,8 @@ function Field({ ref, onCameraChange }: { ref?: Ref<FieldHandle>; onCameraChange
   const hand = useRef<HandPose | null>(null);
   const pointer = useRef({ x: 0.5, y: 0.5, used: -Infinity, down: false, dragging: false, releasedOpen: false });
   const keyboardFigure = useRef<number | null>(null);
+  const touchFigure = useRef<number | null>(null);
+  const tapIndex = useRef(-1);
   const sequenceStart = useRef<number | null>(null);
   const handFigure = useRef(0);
   const camera = useRef<null | 'starting' | (() => void)>(null);
@@ -80,19 +84,29 @@ function Field({ ref, onCameraChange }: { ref?: Ref<FieldHandle>; onCameraChange
     function move(e: PointerEvent) {
       if (!e.isPrimary || keyboardFigure.current !== null) return;
       locate(e);
-      if (p.down && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) p.dragging = true;
+      if (p.down && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+        p.dragging = true;
+        touchFigure.current = null;
+      }
       p.releasedOpen = false;
     }
     function up(e: PointerEvent) {
       if (!e.isPrimary) return;
       locate(e);
-      p.releasedOpen = !p.dragging;
+      if (window.innerWidth <= 768 && !camera.current && !p.dragging) {
+        tapIndex.current = (tapIndex.current + 1) % TAP_FIGURES.length;
+        touchFigure.current = TAP_FIGURES[tapIndex.current];
+        p.releasedOpen = false;
+      } else {
+        p.releasedOpen = !p.dragging;
+      }
       p.down = p.dragging = false;
     }
     function reset() {
       p.down = p.dragging = false;
       p.used = -Infinity;
       keyboardFigure.current = null;
+      touchFigure.current = null;
       sequenceStart.current = null;
     }
     function disableCamera(notify = false) {
@@ -108,6 +122,7 @@ function Field({ ref, onCameraChange }: { ref?: Ref<FieldHandle>; onCameraChange
       if (camera.current) disableCamera(true);
       else {
         keyboardFigure.current = null;
+        touchFigure.current = null;
         sequenceStart.current = null;
         void enableCamera();
       }
@@ -117,6 +132,7 @@ function Field({ ref, onCameraChange }: { ref?: Ref<FieldHandle>; onCameraChange
       const lower = e.key.toLowerCase();
       if (lower === 'c') {
         keyboardFigure.current = null;
+        touchFigure.current = null;
         sequenceStart.current = null;
         void enableCamera();
       }
@@ -169,8 +185,11 @@ function Field({ ref, onCameraChange }: { ref?: Ref<FieldHandle>; onCameraChange
       Object.assign(input.current, hand.current, {strength: 1, figure: handFigure.current});
     } else if (keyboardFigure.current !== null) {
       Object.assign(input.current, {x: .5, y: .5, gesture: 'stream', openness: .45, strength: 1, tips: undefined, figure: keyboardFigure.current});
+    } else if (touchFigure.current !== null && !camera.current && window.innerWidth <= 768) {
+      Object.assign(input.current, {x: .5, y: .5, gesture: 'stream', openness: .45, strength: 1, tips: undefined, figure: touchFigure.current});
     } else if (p.down || now - p.used < 6500) {
-      const gesture = p.down && !p.dragging ? 'fist' : p.releasedOpen ? 'open' : 'stream';
+      const small = window.innerWidth <= 768;
+      const gesture = small ? 'stream' : (p.down && !p.dragging ? 'fist' : p.releasedOpen ? 'open' : 'stream');
       Object.assign(input.current, {x:p.x, y:p.y, gesture, openness: gesture === 'fist' ? 0 : gesture === 'open' ? 1 : 0.45, strength:1, tips:undefined, figure:gesture === 'fist' ? FIST_GREETING : 0});
     } else {
       Object.assign(input.current, preview(clock.elapsedTime));
