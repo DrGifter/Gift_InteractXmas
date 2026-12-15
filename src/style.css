@@ -9,7 +9,7 @@ canvas { display: block; }
   right: max(12px, env(safe-area-inset-right));
   bottom: max(12px, env(safe-area-inset-bottom));
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   z-index: 2;
 }
@@ -17,8 +17,8 @@ canvas { display: block; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px; height: 44px; padding: 0; border: 1px solid rgba(212, 229, 241, 0.18); border-radius: 50%;
-  background: #03070db3; color: #d4e5f1; font: 17px/1 system-ui; cursor: pointer;
+  width: 36px; height: 36px; padding: 0; border: 1px solid rgba(212, 229, 241, 0.18); border-radius: 50%;
+  background: #03070db3; color: #d4e5f1; font: 14px/1 system-ui; cursor: pointer;
   opacity: .88; transition: opacity .2s, border-color .2s, background-color .2s;
   backdrop-filter: blur(8px);
 }
@@ -27,10 +27,10 @@ canvas { display: block; }
 .webcam-trigger[data-active="false"] span { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .carol-control[data-playing="false"] span::after,
 .webcam-trigger[data-active="false"] span::after {
-  content: ''; position: absolute; left: -3px; right: -3px; top: 50%;
-  height: 1.8px; background: currentColor; transform: rotate(-45deg); box-shadow: 0 1px #03070d;
+  content: ''; position: absolute; left: -2px; right: -2px; top: 50%;
+  height: 1.5px; background: currentColor; transform: rotate(-45deg); box-shadow: 0 1px #03070d;
 }
-.guide-trigger { font-size: 18px; }
+.guide-trigger { font-size: 15px; }
 .webcam-trigger { display: none; }
 @media (max-width: 768px) {
   .webcam-trigger { display: inline-flex; }
@@ -118,8 +118,15 @@ canvas { display: block; }
   gap: 10px;
   margin-bottom: 10px;
 }
-@media (max-width: 500px) {
+@media (max-width: 768px) {
   .guide-grid { grid-template-columns: 1fr; }
+  .guide-keys-card { display: none; }
+  .guide-desktop-only { display: none !important; }
+}
+.guide-mobile-only { display: none !important; }
+@media (max-width: 768px) {
+  .guide-mobile-only { display: flex !important; }
+  section.guide-mobile-only { display: block !important; }
 }
 
 .guide-card {
