@@ -1,5 +1,7 @@
 # Interactive Christmas ❄️
 
+<img width="1152" height="648" alt="Interactive Christmas" src="https://github.com/user-attachments/assets/e03fcfcc-b3ae-4d4d-ad54-63edcf168cdc" />
+
 Trải nghiệm đồ họa tương tác 3D trên nền WebGL 2 với **100.000 hạt tuyết** mô phỏng thời gian thực trên GPU, kết hợp **300 bông tuyết rơi nền**, nhận diện cử chỉ tay qua **Webcam (MediaPipe)**, chuột/cảm ứng, phím tắt và trình phát nhạc đĩa than xoay tròn.
 
 - **Tác giả gốc:** [@2lazzzy](https://github.com/2lazzzy)
